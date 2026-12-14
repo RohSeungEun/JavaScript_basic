@@ -85,6 +85,98 @@ newMovie.actor.name = "James";
 console.log(newMovie.actor.name);    // James: 복사된 객체의 데이터 변경
 console.log(movieInfo.actor.name);   // James: 원본 객체의 데이터 변경
 
+
+
+// 깊은 복사로 원본 객체 조작 피하는 방법.
+
+// 1. JSON.Stringify()/JSON.parse() 사용.
+// 참고: Javascript mdn 
+// 객체 => JSON 문자열로 변환 => 새 객체 생성
+let arr = ["noodles", { list: ["eggs", "flour", "water"]}];
+let copyList = JSON.parse(JSON.stringify(arr));
+
+copyList[1].list = ["rice flour", "water"];
+console.log(copyList[1].list);  // [ 'rice flour', 'water' ]
+console.log(arr[1].list);       // [ 'eggs', 'flour', 'water' ]
+
+
+// 직접 객체에 적용해보기 
+let obj6 = { name: 'Juice', etc: { size: 5, count: 5, sale: false }};
+let copy2 = JSON.parse(JSON.stringify(obj6));
+
+copy2.etc.sale = true;
+console.log("obj6, copyObj6 is match", obj6 === copy2);              // false
+console.log("nested obj is change", obj6.etc.sale, copy2.etc.sale);  // false, true
+
+
+// 2. 전개 연산자를 활용한다.
+let updatedProduct = {
+  ...product,
+  name: 'Carrot',
+  volume: {
+    count: 5,
+    size: 'lg'
+  },
+};
+
+console.log("product, updatedProduct is match", product === updatedProduct);      // false
+console.log("name property is match", product.name === updatedProduct.name);      // false
+
+
+const transfer = {
+  ...student, 
+  hobby: {
+    ...student.hobby,
+  },
+};
+
+transfer.hobby.level = 5;
+// 원본 객체 영향 없음, 복사된 객체의 중첩 객체 속성만 변경되었다.
+console.log("netsted object is change", transfer.hobby.level);   // 5
+
+
+// 재귀 함수를 이용한 방법 
+// 참고: modern Javascript, Haerang94 blog 깊은 복사 설명
+// 기존 for...in으로 원시값 복사 이상 없음, 중첩 객체는 원본에도 영향을 미친다.
+const person = {
+  name: 'mike',
+  age: '15',
+  test: '',
+  school: {
+    grade: 0,
+    class: 0,
+    Tardy: 0,
+  },
+};
+
+// 재귀함수
+function recursiveFunc(inputObj) {
+  let copyObj = {};
+  // inputObj가 객체라면 재귀 호출하여 복사함.
+  if (typeof inputObj === "object"){
+    for(let key in inputObj) {
+      copyObj[key] = recursiveFunc(inputObj[key]);
+    }
+  } else {
+    // String, number, null 타입의 값을 담는다.
+    copyObj = inputObj;
+  }
+  return copyObj;
+};
+
+let newPerson = recursiveFunc(person);
+console.log(person === newPerson);    // false
+
+// 복사된 객체의 속성 변경 시 원본 객체의 속성에 영향을 주지 않는다.
+newPerson.name = "William";
+console.log(newPerson.name);         // William
+console.log(person.name);            // mike
+
+// 중첩 객체 속성을 변경해도 원본 데이터에 영향은 없다.
+newPerson.school.grade = 5;
+console.log(person.school);         // { grade: 0, class: 0, Tardy: 0 }
+console.log(newPerson.school);      // { grade: 5, class: 0, Tardy: 0 }
+
 // 패캠 강의 object 내용 정리본
 // 객체 생성
 const userAge = {
@@ -141,5 +233,7 @@ const user = {
 const keys = Object.keys(user);  // ['name', 'age', 'email']
 console.log("Keys obj", user['email']);
 
-const values = keys.map(key => user[key]);
+const values = keys.map(key => user[key]);l
 console.log("values obj", values);
+
+
