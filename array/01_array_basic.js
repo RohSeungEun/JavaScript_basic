@@ -82,3 +82,14 @@ console.log("person : begin -2", person.slice(-2));   // result: ['David', 'Paul
 
 // 인덱스 시작을 2부터 끝을 새로운 배열 객체로 반환
 console.log("person begin 2 end -1", person.slice(2, -1));  // result : ['Kevin', 'David']
+
+
+// concat() 
+// 인자로 주어진 배열이나 값을 기존 배열에 합쳐서 새 배열을 반환함
+// 특징) 기존 배열을 변경하지 않음, `추가된 새배열을 반환`함
+
+const fruitList = ['apple', 'mango', 'orange'];
+const foodList = ['pizza', 'chicken', 'meat'];
+
+const categoryList = fruitList.concat(foodList);
+console.log("concat() : categoryList", categoryList);  // result : [ 'apple', 'mango', 'orange', 'pizza', 'chicken', 'meat' ]
