@@ -83,3 +83,31 @@ let personData3 = students.map((student, index) => {
 
 console.log("personData2 result: ", personData2);
 console.log("personData3 result: ", personData3);
+
+
+
+// 화살표 함수 컨텍스트 혼동 피하기
+// 화살표 함수는 이미 컨텍스트가 있고 타 함수 내부에서 사용시 유용함.
+const validtaor = {
+	msg: '는 유효하지 않습니다.',
+	setInvalidMsg(...fields) {
+		// return fields.map(function (field){
+		// 	// console.log("this.msg result", this, this.msg);
+		// 	return `${field}${this.msg}`;
+		// });
+		return fields.map(...fields => {
+			return `${field}${this.msg}`;
+		});
+	},
+};
+
+validtaor.setInvalidMsg('도시');   // 이 도시는 유효하지 않습니다.
+
+// validator객체 속성에 할당한 화살표 함수 작성
+const vailidator2 = {
+	msg: '는 유효하지 않습니다.',
+	setInvalidMsg: field => `${field}${this.msg}`,
+};
+
+// 새로운 컨텍스트 생성이 안되어 전역 객체에 바인됭됨.
+validatorMethod.setInvalidMsg(field);  // TypeError: undefiend 속성 'msg'를 읽을 수 없음.
